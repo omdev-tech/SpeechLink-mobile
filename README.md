@@ -34,6 +34,24 @@ EAS Build does **not** sync native fields from `app.json` (orientation, icon, sp
 and commit the regenerated `android/`. This is also why expo-doctor's
 `appConfigFieldsNotSyncedCheck` is disabled in `package.json`.
 
+## Branches and store releases
+
+Feature branches are cut from `dev` and PR'd into `dev`; `dev` → `preprod` → `master` by PR.
+Jenkins (ci.omdev.tech, `Jenkinsfile`) runs `npm ci`, `npm run typecheck` and jest on every branch
+and PR. A merge into `master` plans a store release: when the version is above the stores' and
+not already in review, the build stops at **Approve store release** (button *Publish*, 1 h); one
+click builds both platforms on EAS and submits them to Google Play (production) and App Store review.
+
+To release a new version, in one PR:
+
+1. Bump the version in `package.json`, `app.json` (`expo.version`) **and**
+   `android/app/build.gradle` (`versionName`): the native folder is committed, so EAS takes the
+   Android versionName from it. Build numbers / versionCodes are managed by EAS (remote).
+2. Add `release-notes/<version>/en-US.txt` (Play: 500 characters max, App Store: 4000).
+
+Without the notes file, or with `package.json` and `app.json` disagreeing, nothing is published
+and the plan says why.
+
 ## Get a fresh project
 
 When you're ready, run:
