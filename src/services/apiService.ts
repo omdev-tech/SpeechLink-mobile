@@ -68,7 +68,7 @@ class ApiService {
    * ONCE (single-flight, shared with concurrent requests), then retry the request at most once.
    * Only a rejected refresh (401) signs the user out; transient refresh failures keep the session.
    */
-  private async fetchWithAuth(endpoint: string, options: RequestInit = {}, isRetry = false): Promise<Response> {
+  async fetchWithAuth(endpoint: string, options: RequestInit = {}, isRetry = false): Promise<Response> {
     try {
       const headers = await this.getAuthHeaders();
       const url = `${this.baseUrl}${endpoint}`;

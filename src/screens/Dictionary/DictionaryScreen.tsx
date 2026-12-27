@@ -33,6 +33,24 @@ const DictionaryScreen: React.FC = () => {
   // Normalize language code (e.g., 'fr-FR' -> 'fr', 'en-US' -> 'en')
   const currentLanguage = (i18n.language || 'en').split('-')[0];
 
+  const loadEntries = useCallback(async () => {
+    try {
+      setLoading(true);
+      const fetchedEntries = await dictionaryAPI.getDictionaryEntries(currentLanguage);
+      setEntries(fetchedEntries);
+      setFilteredEntries(fetchedEntries);
+      console.log(`[DictionaryScreen] Loaded ${fetchedEntries.length} entries for language: ${currentLanguage}`);
+    } catch (error) {
+      console.error('Failed to load pronunciation entries:', error);
+      Alert.alert(
+        t('pronunciation.error') || 'Error',
+        t('pronunciation.loadError') || 'Failed to load pronunciation entries'
+      );
+    } finally {
+      setLoading(false);
+    }
+  }, [currentLanguage, t]);
+
   // Load entries when component mounts or language changes
   useEffect(() => {
     loadEntries();
@@ -61,23 +79,6 @@ const DictionaryScreen: React.FC = () => {
     }
   }, [searchQuery, entries]);
 
-  const loadEntries = useCallback(async () => {
-    try {
-      setLoading(true);
-      const fetchedEntries = await dictionaryAPI.getDictionaryEntries(currentLanguage);
-      setEntries(fetchedEntries);
-      setFilteredEntries(fetchedEntries);
-      console.log(`[DictionaryScreen] Loaded ${fetchedEntries.length} entries for language: ${currentLanguage}`);
-    } catch (error) {
-      console.error('Failed to load pronunciation entries:', error);
-      Alert.alert(
-        t('pronunciation.error') || 'Error',
-        t('pronunciation.loadError') || 'Failed to load pronunciation entries'
-      );
-    } finally {
-      setLoading(false);
-    }
-  }, [currentLanguage, t]);
 
   const handleAddEntry = async (word: string, pronunciation: string) => {
     try {

@@ -1,0 +1,1 @@
+`release-notes/<version>/en-US.txt`: the store "What's new" for that version (Play: 500 characters max, App Store: 4000). A master build publishes a version only when its file exists; see the `expoStoreRelease` call in the `Jenkinsfile` and the omdev-pipeline library (infra repo, `vars/expoStoreRelease.groovy`).
